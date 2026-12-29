@@ -1,0 +1,27 @@
+# The relay as a Cloudflare Worker. Copy this file to wrangler.toml and fill
+# it in; see README.md for the one-time setup. wrangler.toml is not kept in
+# the repository, since it names one deployment.
+name = "minus-push-relay"
+main = "src/worker.js"
+compatibility_date = "2026-06-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "minus-push-relay"
+# From `wrangler d1 create minus-push-relay`.
+database_id = "<the id it prints>"
+
+[vars]
+# The apps allowed to register: their bundle ids, which are also the APNs
+# topics a push is sent to. Several are separated by commas.
+APNS_TOPICS = "com.example.minus"
+# The Google OAuth client ids whose sign-ins are accepted as proof of an
+# address (the `aud` of the id token): the app's own.
+GOOGLE_CLIENT_IDS = "<client id>.apps.googleusercontent.com"
+# Secrets, set with `wrangler secret put <NAME>`:
+#   APNS_KEY_ID, APNS_TEAM_ID, APNS_PRIVATE_KEY (the .p8 file's text)
+#   PUBSUB_TOKEN   (the ?token= of the Pub/Sub push subscription's address)
+#   HASH_KEY       (any long random text; addresses are stored keyed by it)
+#   GMAIL_TOPIC    (the Pub/Sub topic Gmail announces changes to, as
+#                   projects/<project>/topics/<name>; the app is told this
+#                   name when it registers, and asks Gmail to use it)

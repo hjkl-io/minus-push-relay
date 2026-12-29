@@ -1,0 +1,8 @@
+# Names one deployment; wrangler.example.toml is the form.
+wrangler.toml
+.wrangler/
+node_modules/
+.dev.vars
+.env
+.env.*
+.DS_Store
